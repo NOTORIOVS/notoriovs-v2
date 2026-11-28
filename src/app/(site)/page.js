@@ -12,7 +12,7 @@ import Image from 'next/image';
 // Landing v3.5 · Noviembre 2026 · La versión anterior (v3.4) vive en page.v3.4.backup.js
 
 const CTA_TEXT = 'Vamos platicando, da clic!';
-const CTA_MICROCOPY = 'Antes de prometerte cualquier cosa revisamos si hay una oportunidad real de trabajar juntos';
+const CTA_MICROCOPY = 'Agenda una sesión de 30 min sin compromiso para analizar tu proyecto';
 const TERMS_URL = '/terms-and-conditions';
 
 // Pendiente: confirmar nombres, giros y permisos de cada cita antes de publicar.
@@ -322,9 +322,10 @@ export default function Home() {
         <Link
           href="#contact"
           onClick={() => setLastClick(origin)}
-          className="button !bg-brand-3 !w-full mb-4 text-center"
+          className="button cta-button !w-full mb-4 text-center"
         >
-          {cta}
+          <span className="cta-button__label">{cta}</span>
+          <span className="cta-button__arrow" aria-hidden="true">→</span>
         </Link>
         {microcopy && (
           <p className="-ft-2 text-center text-neutral-400">{microcopy}</p>
@@ -338,31 +339,17 @@ export default function Home() {
       {/* 0. HERO */}
       <div className="relative bg-[url('/images/backgrounds/bkg-5.jpg')] bg-cover bg-center">
         <section className="pt-40 pb-16 justify-center items-center z-1">
-          <div className="ft-2 flex flex-col gap-10 max-w-[60ch] mx-auto">
+          <div className="ft-2 flex flex-col gap-16 max-w-[80ch] mx-auto">
             <p className="-ft-1 text-brand-1 text-center uppercase !mb-0">
-              Agencia de marketing
+              Para negocios que no le temen a invertir y quieren aumentar sus ventas
             </p>
-            <h1 className="ft-10 text-white text-center !my-0 tracking-tighter">
-              Te garantizamos un mínimo de leads PERFILADOS <nobr>o seguimos</nobr> trabajando gratis hasta conseguirlos
+            <h1 className="ft-10 text-white text-center !my-0 tracking-tight">
+              Te garantizamos un mínimo de clientes con dinero y ganas de comprarte. Si no lo logramos, trabajamos
+              gratis hasta conseguirlo.
             </h1>
-            {/*<p className="ft-4 text-brand-1 text-center font-bold !mb-0 sans">*/}
-            {/*  No, no nos volvimos locos.<br/>Y sí, va por escrito.*/}
-            {/*</p>*/}
-            <p className="ft-2 text-center text-neutral-100 !mb-0 sans">
-              Olvídate de los preguntones. Implementamos un sistema de captación de clientes nuevos con dinero e intención real de compra.
+            <p className="ft-3 text-center text-neutral-100 !mb-0 sans">
+              No es un curso. No es <span className="italic">llevar tus redes</span>. Es un método probado.
             </p>
-            <CTA
-              cta="Descubre si tu negocio califica"
-              origin="hero"
-            />
-
-            {/*<p className="-ft-3 text-neutral-400 text-center max-w-[70ch] mx-auto">*/}
-            {/*  *El armado inicial es un pago único que te damos en la sesión. La garantía cubre la mensualidad: seguimos*/}
-            {/*  operando sin cobrártela hasta completar el mínimo, por hasta 2 meses. La pauta la sigues pagando tú*/}
-            {/*  directo a Meta. Aplica con la pauta mínima activa, con el estado de cada prospecto registrado y con los*/}
-            {/*  tiempos de atención acordados en tu contrato.{' '}*/}
-            {/*  <Link href={TERMS_URL} className="underline text-neutral-300">Términos completos</Link>*/}
-            {/*</p>*/}
           </div>
 
           <div className="w-full grid grid-cols-1 md:grid-cols-3 mt-16 bg-black/60">
@@ -376,6 +363,38 @@ export default function Home() {
         </section>
       </div>
 
+      <section id="TLDR">
+        <div className="reading-container">
+          <Eyebrow>TL;DR</Eyebrow>
+          <h2 className="text-neutral-100 !my-0">Por si te da hueva leer todo... un resumen</h2>
+
+          <p className="text-neutral-50">
+            Vamos a crear una campaña y conectar nuestro sistema que quita a todos los preguntones para asegurarnos que
+            tu inversión atraiga a clientes potenciales con presupuesto, intención y autoridad para comprarte. Y si no
+            logramos un mínimo acordado, seguimos trabajando gratis.
+            <br/><br/>
+            Agenda una llamada HOY antes de que haya una lista de espera porque solo estamos aceptando 2 clientes nuevos
+            cada semana.
+          </p>
+
+        </div>
+        <CTA origin="TLDR"/>
+      </section>
+
+      {/* 9. CTA FINAL */}
+      <section id="contact">
+        <div className="reading-container">
+          <h2 className="text-neutral-100 !my-0">
+            Descubre cómo vamos a conseguir <span className="text-brand-1">más ventas</span> para tu negocio.
+          </h2>
+          <p className="text-neutral-100">
+            Agenda una sesión de 30 minutos sin compromisos.
+          </p>
+          <p className="text-brand-1 font-bold">Solo para personas con hambre de crecer su negocio.</p>
+          <OptInForm lastClick={lastClick}/>
+        </div>
+      </section>
+
       {/* 1. DÉJAME ADIVINAR */}
       <section id="target">
         <div className="reading-container">
@@ -383,17 +402,15 @@ export default function Home() {
           <h2 className="text-neutral-100 !my-0">Déjame adivinar...</h2>
 
           <p className="text-neutral-50">
-            Tu negocio funciona. Tienes buen producto, clientes contentos y alguien que sabe vender.
+            Tienes un producto o servicio único, algunos clientes que van y vienen, y seguro eres el mejor vendedor del
+            condado.
             <br/><br/>
-            Casi todas tus ventas del año llegaron por un conocido o el cliente de siempre que te
-            volvió a llamar.
+            Tus ventas normalmente llegan por un conocido o son clientes que ya has tenido por años.
             <br/><br/>
-            O sea: tu crecimiento depende de que alguien se acuerde de ti.
+            Pero un día decidiste contratar a una agencia y la decepción llegó...
             <br/><br/>
-            Hasta que un día decidiste contratar a una agencia y la decepción llegó...
-            <br/><br/>
-            Se la pasaron haciendo posts y reportes de likes cada fin de mes.<br/>
-            También te consiguieron un montón de {'"info"'} y {'“presio”'} que no te pagaron ni un peso.
+            Se la pasaron haciendo sus {'"parrillas de contenido"'} cada mes y en el mejor de los casos...
+            te consiguieron un montón de {'"info"'} y {'“presio”'} (sí, con S), que no te pagaron ni un peso.
             <br/><br/>
             Y al final, solo era {'"hay que esperar a que el algoritmo aprenda"'}.
           </p>
@@ -401,100 +418,6 @@ export default function Home() {
           <Quote quote={QUOTES.davidCampana}/>
         </div>
         <CTA origin="target"/>
-      </section>
-
-      {/* 2. EL PROBLEMA DE FONDO */}
-      <section id="problem">
-        <div className="reading-container mb-12">
-          <Eyebrow>El problema de fondo</Eyebrow>
-          <h2 className="text-neutral-100 !my-0">
-            Los anuncios sí funcionan. Lo que falla es <span className="text-brand-1">lo que pasa
-            alrededor</span>
-          </h2>
-          {/*<p className="text-neutral-100">*/}
-          {/*  Más pauta sí trae más gente. Pero si quien la maneja no entiende tu negocio, no filtra y no mide, nomás te*/}
-          {/*  trae más de lo mismo: más preguntones y más prospectos que se pierden en el camino.*/}
-          {/*</p>*/}
-          <p className="text-neutral-100">
-            Casi siempre, una empresa como la tuya pierde ventas por tres razones. Ninguna se arregla con un post más
-            bonito.
-          </p>
-        </div>
-
-        <div className="w-full grid grid-cols-1 md:grid-cols-3">
-          {PROBLEMAS.map((p, i) => (
-            <div key={i} className="flex flex-col gap-6 p-8 md:p-10 border border-neutral-700">
-              <p className="ft-8 font-black extended text-brand-1/50 !mb-0">0{i + 1}</p>
-              <h3 className="text-neutral-100 !my-0">{p.titulo}</h3>
-              <p className="text-neutral-300 !mb-0">{p.texto}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="reading-container !border-t-0 !mt-0">
-          <p className="text-neutral-100">
-            <span className="font-bold sans ft-2 text-brand-1">Por eso trabajamos al revés:</span> <br/>
-            - Filtramos antes de que te escriban<br/>
-            - Te notificamos en cuanto llega alguien que sí califica<br/>
-            - Medimos cada paso hasta que cierres la venta
-          </p>
-          <Quote quote={QUOTES.davidCaliente}/>
-        </div>
-        <CTA origin="problem" />
-      </section>
-
-      {/* 2b. UNA NOTA DE FERNANDO */}
-      <section id="founder-claim">
-        <div className="reading-container">
-          <Eyebrow>Una nota de Fernando</Eyebrow>
-          <div className="bg-neutral-900 border border-neutral-700 p-8 md:p-12 flex flex-col gap-6 text-neutral-100">
-            <p className="text-neutral-100">
-              Llevo 8 años frente a dueños de negocios que ya le pagaron a una o dos agencias. Casi todos me
-              dicen lo mismo: “me entregaron posts bonitos y nunca supe cuánto me costó un cliente”.
-            </p>
-            <p className="text-neutral-100">
-              Nosotros no vendemos likes ni seguidores. Somos operadores de publicidad: manejamos tus anuncios para que
-              te lleguen leads que sí compran, y te enseñamos en todo momento el costo y el retorno de tu inversión.
-            </p>
-            <Firma/>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. LA AGENCIA DE SIEMPRE CONTRA NOTORIOVS */}
-      <section id="comparative">
-        <div className="reading-container mb-12">
-          <Eyebrow>La diferencia</Eyebrow>
-          <h2 className="text-neutral-100 !my-0">
-            Otras agencias vs los Notoriovs
-          </h2>
-        </div>
-
-        <div className="w-full border border-neutral-700">
-          <div className="hidden md:grid grid-cols-3 bg-neutral-900">
-            <div className="p-6"/>
-            <p className="p-6 -ft-1 uppercase text-neutral-400 !mb-0">La agencia de siempre</p>
-            <p className="p-6 -ft-1 uppercase text-brand-1 !mb-0">Notoriovs</p>
-          </div>
-          {COMPARATIVA.map((row, i) => (
-            <div key={i} className="grid grid-cols-2 md:grid-cols-3 border-t border-neutral-700">
-              <p className="col-span-2 md:col-span-1 px-6 pt-6 md:p-6 font-bold text-neutral-100 !mb-0 sans">{row.label}</p>
-              <div className="p-6">
-                <p className="md:hidden -ft-3 uppercase text-brand-2 !mb-2">Otros</p>
-                <p className="text-neutral-300 !mb-0 -ft-1 sans">{row.agencia}</p>
-              </div>
-              <div className="p-6 bg-brand-1/5">
-                <p className="md:hidden -ft-3 uppercase text-brand-1 !mb-2">Notoriovs</p>
-                <p className="text-neutral-100 !mb-0 -ft-1 sans">{row.notoriovs}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="reading-container !border-t-0 !mt-0">
-          <Quote quote={QUOTES.asesorAgencias}/>
-        </div>
-        <CTA origin="comparative"/>
       </section>
 
       {/* 4. CASOS DE NEGOCIO */}
@@ -535,6 +458,101 @@ export default function Home() {
         </div>
 
         <CTA origin="study-cases"/>
+      </section>
+
+      {/* 2. EL PROBLEMA DE FONDO */}
+      <section id="problem">
+        <div className="reading-container mb-12">
+          <Eyebrow>El problema de fondo</Eyebrow>
+          <h2 className="text-neutral-100 !my-0">
+            Los anuncios sí funcionan. Lo que falla es <span className="text-brand-1">lo que pasa
+            alrededor</span>
+          </h2>
+          {/*<p className="text-neutral-100">*/}
+          {/*  Más pauta sí trae más gente. Pero si quien la maneja no entiende tu negocio, no filtra y no mide, nomás te*/}
+          {/*  trae más de lo mismo: más preguntones y más prospectos que se pierden en el camino.*/}
+          {/*</p>*/}
+          <p className="text-neutral-100">
+            Casi siempre, una empresa como la tuya pierde ventas por tres razones. Ninguna se arregla con un post más
+            bonito.
+          </p>
+        </div>
+
+        <div className="w-full grid grid-cols-1 md:grid-cols-3">
+          {PROBLEMAS.map((p, i) => (
+            <div key={i} className="flex flex-col gap-6 p-8 md:p-10 border border-neutral-700">
+              <p className="ft-8 font-black extended text-brand-1/50 !mb-0">0{i + 1}</p>
+              <h3 className="text-neutral-100 !my-0">{p.titulo}</h3>
+              <p className="text-neutral-300 !mb-0">{p.texto}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="reading-container !border-t-0 !mt-0">
+          <p className="text-neutral-100">
+            <span className="font-bold sans ft-2 text-brand-1">Por eso trabajamos al revés:</span> <br/>
+            - Filtramos antes de que te escriban<br/>
+            - Te notificamos en cuanto llega alguien que sí califica<br/>
+            - Medimos cada paso hasta que cierres la venta
+          </p>
+          <Quote quote={QUOTES.davidCaliente}/>
+        </div>
+        <CTA origin="problem"/>
+      </section>
+
+      {/* 2b. UNA NOTA DE FERNANDO */}
+      <section id="founder-claim">
+        <div className="reading-container">
+          <Eyebrow>Una nota de Fernando</Eyebrow>
+          <div className="bg-neutral-900 border border-neutral-700 p-8 md:p-12 flex flex-col gap-6 text-neutral-100">
+            <p className="text-neutral-100">
+              Llevo 8 años frente a dueños de negocios que ya le pagaron a una o dos agencias. Casi todos me
+              dicen lo mismo: “me entregaron posts bonitos y nunca supe cuánto me costó un cliente”.
+            </p>
+            <p className="text-neutral-100">
+              Nosotros no vendemos likes ni seguidores. Somos operadores de publicidad: manejamos tus anuncios para que
+              te lleguen leads que sí compran, y te enseñamos en todo momento el costo y el retorno de tu inversión.
+            </p>
+            <Firma/>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. LA AGENCIA DE SIEMPRE CONTRA NOTORIOVS */}
+      <section id="comparative">
+        <div className="reading-container mb-12">
+          <Eyebrow>La diferencia</Eyebrow>
+          <h2 className="text-neutral-100 !my-0">
+            Otras agencias vs los Notoriovs
+          </h2>
+        </div>
+
+        <div className="w-full border border-neutral-700">
+          <div className="hidden md:grid grid-cols-3 bg-neutral-900">
+            <div className="p-6"/>
+            <p className="p-6 -ft-1 uppercase text-neutral-400 !mb-0">La agencia de siempre</p>
+            <p className="p-6 -ft-1 uppercase text-brand-1 !mb-0">Notoriovs</p>
+          </div>
+          {COMPARATIVA.map((row, i) => (
+            <div key={i} className="grid grid-cols-2 md:grid-cols-3 border-t border-neutral-700">
+              <p
+                className="col-span-2 md:col-span-1 px-6 pt-6 md:p-6 font-bold text-neutral-100 !mb-0 sans">{row.label}</p>
+              <div className="p-6">
+                <p className="md:hidden -ft-3 uppercase text-brand-2 !mb-2">Otros</p>
+                <p className="text-neutral-300 !mb-0 -ft-1 sans">{row.agencia}</p>
+              </div>
+              <div className="p-6 bg-brand-1/5">
+                <p className="md:hidden -ft-3 uppercase text-brand-1 !mb-2">Notoriovs</p>
+                <p className="text-neutral-100 !mb-0 -ft-1 sans">{row.notoriovs}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="reading-container !border-t-0 !mt-0">
+          <Quote quote={QUOTES.asesorAgencias}/>
+        </div>
+        <CTA origin="comparative"/>
       </section>
 
       {/* 5. QUÉ PASA DESPUÉS DE AGENDAR */}
@@ -611,7 +629,8 @@ export default function Home() {
           <div className="border-2 border-brand-1 p-8 md:p-12 flex flex-col gap-6 text-neutral-100">
             <p className="ft-4 font-bold text-brand-1 !mb-0">Garantía de prospectos perfilados.</p>
             <p className="!mb-0 text-neutral-100">
-              En la sesión de diagnóstico te decimos cuántos prospectos perfilados vas a recibir como mínimo en tus primeros
+              En la sesión de diagnóstico te decimos cuántos prospectos perfilados vas a recibir como mínimo en tus
+              primeros
               90 días.
             </p>
             <p className="!mb-0 text-neutral-100">
@@ -634,20 +653,6 @@ export default function Home() {
           </h2>
         </div>
         <Faqs questions={FAQ}/>
-      </section>
-
-      {/* 9. CTA FINAL */}
-      <section id="contact">
-        <div className="reading-container">
-          <h2 className="text-neutral-100 !my-0">
-            Descubre cómo vamos a conseguir <span className="text-brand-1">más ventas</span> para tu negocio.
-          </h2>
-          <p className="text-neutral-100">
-            Agenda una sesión de 30 minutos (con valor de $1,800), <nobr className="font-bold">100% gratis</nobr> y sin compromisos.
-          </p>
-          <p className="text-brand-1 font-bold">Solo para personas con hambre de crecer su negocio.</p>
-          <OptInForm lastClick={lastClick}/>
-        </div>
       </section>
 
       {/* 9b. POSDATA */}

@@ -104,7 +104,7 @@ export default function OptInForm({lastClick}) {
         {!sending ? 'Continuar' : 'Ahí vamos'}
       </button>
 
-      <p className="-ft-3 mt-4 text-center">Al dar clic aceptas nuestra&nbsp;
+      <p className="-ft-3 mt-4 text-center text-neutral-500">Al dar clic aceptas nuestra&nbsp;
         <Link href={info.privacyNotice}>política de privacidad</Link>
       </p>
     </form>

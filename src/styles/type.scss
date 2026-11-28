@@ -10,6 +10,7 @@ html {
 }
 
 $fluid_steps: (
+  ft-12: (minSize: 4rem, maxSize: 8rem, lead: $titleLead),
   ft-11: (minSize: 3.26rem, maxSize: 6.2rem, lead: $titleLead),
   ft-10: (minSize: 3.06rem, maxSize: 5.5rem, lead: $titleLead),
   ft-9: (minSize: 2.86rem, maxSize: 4.9rem, lead: $titleLead),

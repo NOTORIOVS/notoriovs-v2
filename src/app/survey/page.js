@@ -127,6 +127,18 @@ export const formSteps = [
   },
 ];
 
+// Versión ligera de formSteps para el webhook
+const stripHtml = (s) =>
+  typeof s === 'string' ? s.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').trim() : s;
+
+const COMPACT_FORM_STEPS = formSteps.map(({name, title, description, type, options}) => ({
+  name,
+  title: stripHtml(title),
+  description: stripHtml(description),
+  type,
+  ...(options && {options: options.map(({value, label}) => ({value, label: stripHtml(label)}))}),
+}));
+
 export default function Survey() {
   const [formStep, setFormStep] = useState(0);
   const [inputError, setInputError] = useState(null);
@@ -158,6 +170,7 @@ export default function Survey() {
   }, [router, searchParams, setError]);
 
   const handlePartialSubmit = async (tier) => {
+    let redirected = false;
     try {
       setSending(true);
       const dataSoFar = getValues();
@@ -166,7 +179,16 @@ export default function Survey() {
       const _fbp = getCookie('_fbp');
       const {id, email, phone} = JSON.parse(lead || '{}');
 
-      const payload = {...dataSoFar, id, email, phone, tier, _fbc, _fbp};
+      const payload = {
+        ...dataSoFar,
+        id,
+        email,
+        phone,
+        tier,
+        _fbc,
+        _fbp,
+        formSteps: COMPACT_FORM_STEPS,
+      };
 
       await fetch(info.surveyWebhook, {
         method: 'POST',
@@ -175,12 +197,18 @@ export default function Survey() {
       });
 
       fbEvent('Lead', {email, phone, externalID: id, fbc: _fbc, fbp: _fbp});
+      redirected = true;
       router.push('/thankyou');
     } catch (e) {
       console.error('Partial submit failed', e);
+    } finally {
+      // Si redirige, se deja el botón deshabilitado para evitar doble envío.
+      if (!redirected) setSending(false);
     }
   };
+
   const onSubmit = async (data) => {
+    let redirected = false;
     try {
       setSending(true);
       const leadRaw = getCookie('lead');
@@ -205,11 +233,19 @@ export default function Survey() {
       const leadQA = LeadQualifier({answers: data});
       const {status} = leadQA;
 
-      const payload = {...data, id, email, phone, leadQA, _fbc, _fbp};
+      const payload = {
+        ...data,
+        id,
+        email,
+        phone,
+        leadQA,
+        _fbc,
+        _fbp,
+        formSteps: COMPACT_FORM_STEPS,
+      };
       console.log('PAYLOAD', payload);
 
       const redirectURL = status === 'qualified' ? '/thankyou' : '/mapa-de-numeros';
-      // const redirectURL = '/thankyou';
 
       const res = await fetch(info.surveyWebhook, {
         method: 'POST',
@@ -228,10 +264,13 @@ export default function Survey() {
         ? fbEvent('Lead', { email, phone, externalID: id, fbc: _fbc, fbp: _fbp })
         : fbEvent('Not Elegible', {phone, email, externalID: id,  fbc: _fbc, fbp: _fbp});
 
-
+      redirected = true;
       router.push(redirectURL);
     } catch (error) {
       console.error('❌ Error en onSubmit:', error);
+    } finally {
+      // Si redirige, se deja el botón deshabilitado para evitar doble envío.
+      if (!redirected) setSending(false);
     }
   };
 

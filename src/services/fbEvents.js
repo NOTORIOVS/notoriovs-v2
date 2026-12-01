@@ -5,20 +5,16 @@ export default function fbEvent(
     email: '',
     externalID: ''
   },
-  eventID = Date.now(),
+  eventID = crypto.randomUUID(),
   clientData = {}
 ) {
   const standardEvents = ['PageView', 'Purchase', 'Lead', 'Contact', 'CompleteRegistration', 'InitiateCheckout'];
   const isStandard = standardEvents.includes(eventName);
+  const id = String(eventID);
 
-  console.log(userData);
   try {
     if (typeof fbq !== 'undefined') {
-      if (isStandard) {
-        fbq('track', eventName, clientData);
-      } else {
-        fbq('trackCustom', eventName, clientData);
-      }
+      fbq(isStandard ? 'track' : 'trackCustom', eventName, clientData, { eventID: id });
     }
   } catch (err) {
     console.error('fbq error:', err);
@@ -26,7 +22,7 @@ export default function fbEvent(
 
   const payload = JSON.stringify({
     eventName,
-    eventID,
+    eventID: id,
     user: {
       ph: userData.phone,
       em: userData.email,
@@ -40,6 +36,7 @@ export default function fbEvent(
   return fetch(`/api/fb-event`, {
     method: 'POST',
     body: payload,
+    keepalive: true,
     headers: {
       'Content-Type': 'application/json',
     },

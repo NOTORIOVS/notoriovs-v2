@@ -4,7 +4,7 @@ import Logotype from '../../../../public/images/NT-Logotype.svg';
 import PrintButton from '@/components/print-button';
 import '@/styles/receipt.scss';
 import { headers } from 'next/headers';
-import Head from 'next/head';
+import { notFound } from 'next/navigation';
 
 const getData = (id) => {
   const headersList = headers();
@@ -13,14 +13,17 @@ const getData = (id) => {
   const baseUrl = `${protocol}://${host}`;
 
   return fetch(`${baseUrl}/api/receipt?id=${id}`, {method: 'POST'})
-    .then(response => response.json())
-    .then(res => res)
-    .catch(err => console.error('ERROR', err));
+    .then(response => (response.ok ? response.json() : null))
+    .catch(err => {
+      console.error('ERROR', err);
+      return null;
+    });
 };
 
 export async function generateMetadata({params}) {
   const {id, baseUrl} = params;
   const data = await getData(id);
+  if (!data) notFound();
 
   return {
     title: `NotoriovsReceipt_${data.ref_code}`,
@@ -45,6 +48,7 @@ export async function generateMetadata({params}) {
 export default async function Receipt({params}) {
   const {id} = params;
   const data = await getData(id);
+  if (!data) notFound();
 
   const {
     type,

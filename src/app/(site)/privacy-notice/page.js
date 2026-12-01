@@ -1,5 +1,11 @@
 import { info } from '../../../../info';
 
+export const metadata = {
+  title: 'Aviso de Privacidad',
+  description: 'Aviso de privacidad de Notoriovs Studio: qué datos personales tratamos, para qué y cómo ejercer tus derechos ARCO.',
+  alternates: {canonical: '/privacy-notice'},
+};
+
 export default function PrivacyNotice() {
   return (
     <div className="container py-40 text-block space-y-8">

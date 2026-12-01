@@ -1,6 +1,11 @@
 import Image from 'next/image';
 import logo from '../../../../public/images/svg/NTRS-Logo-Green.png';
 
+export const metadata = {
+  title: 'Gracias',
+  robots: {index: false, follow: false},
+};
+
 export default function Thankyou() {
   return (
     <div className="flex flex-col relative bg-black">

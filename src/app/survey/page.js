@@ -15,7 +15,7 @@ export const formSteps = [
     title: 'Ok, prometo hacer esto lo más sencillo posible.',
     description: 'Empecemos por tu nombre, el que más te guste. Para irnos tuteando desde ahorita.',
     type: 'text',
-    inputOptions: {required: 'Compártenos tu nombre'},
+    inputOptions: {required: 'Compárteme tu nombre'},
     placeholder: 'Tu nombre',
   },
   {
@@ -45,30 +45,35 @@ export const formSteps = [
     type: 'radio',
     inputOptions: {required: 'Selecciona una opción'},
     options: [
-      {value: 'b2b', label: 'A otros negocios<br/>(distribución o servicios)'},
+      {value: 'b2b', label: 'A otros negocios (distribución o servicios)'},
       {
         value: 'highTicketConsumer',
-        label: 'A alguien que evalúa a fondo antes de comprar',
+        label: 'A personas que lo piensan antes de comprar (casa, tratamiento, curso)',
       },
-      {value: 'transactional', label: 'A consumidor final por impulso o en mostrador'},
+      {value: 'transactional', label: 'A consumidor final que compra por impulso o en mostrador'},
       {value: 'mixed', label: 'Es una mezcla pareja, no sabría cuál pesa más'},
     ],
     cols: 1,
   },
   {
-    name: 'about',
-    title: '¿Qué vendes?',
-    description: 'Descríbeme brevemente qué producto o servicio vendes y quién es tu cliente típico.',
-    type: 'textarea',
-    inputOptions: {required: 'Por fa, cuéntanos un poco'},
-    placeholder:
-      'Ej. Somos una constructora que desarrolla proyectos residenciales en Guadalajara. Nuestros clientes son familias de nivel medio-alto buscando casa propia.',
-    cols: 6,
+    name: 'mainPain',
+    title: '¿Qué es lo que más te pesa hoy de tus ventas?',
+    description: 'Escoge la que más te quite el sueño.',
+    type: 'radio',
+    inputOptions: {required: 'Selecciona una opción'},
+    options: [
+      {value: 'referrals', label: 'Dependo de recomendaciones y no sé cuántos clientes llegarán el próximo mes'},
+      {value: 'lowQuality', label: 'Me llegan prospectos, pero la mayoría son curiosos que no compran'},
+      {value: 'burned', label: 'Ya invertí en anuncios o agencias y no vi un retorno claro'},
+      {value: 'noVolume', label: 'Tengo capacidad para atender más clientes, pero no me llegan'},
+      {value: 'closing', label: 'Me llegan buenos prospectos, pero se me caen antes de cerrar'},
+    ],
+    cols: 1,
   },
   {
     name: 'currentSales',
     title: '¿Cuánto factura tu empresa al mes, aproximadamente?',
-    description: 'Esto nos ayuda a medir el potencial de escalabilidad.',
+    description: 'Esto me ayuda a medir el potencial de escalabilidad.',
     type: 'radio',
     inputOptions: {required: 'Selecciona una opción'},
     options: [
@@ -84,7 +89,7 @@ export const formSteps = [
   {
     name: 'averageTicket',
     title: '¿Cuál es el valor promedio de cada venta que cierras?',
-    description: 'Nos ayuda a calcular el retorno potencial de tener un sistema de cierre.',
+    description: 'Me ayuda a calcular el retorno potencial de tener un sistema de cierre.',
     type: 'radio',
     inputOptions: {required: 'Selecciona una opción'},
     options: [
@@ -100,7 +105,7 @@ export const formSteps = [
   {
     name: 'ltv',
     title: '¿Con qué frecuencia te vuelve a comprar un cliente?',
-    description: 'Nos ayuda a estimar el valor real de cada cliente que traes.',
+    description: 'Me ayuda a estimar el valor real de cada cliente que traes.',
     type: 'radio',
     inputOptions: {required: 'Selecciona una opción'},
     options: [
@@ -124,6 +129,16 @@ export const formSteps = [
       {value: '5+', label: '5 o más vendedores'},
     ],
     cols: 1,
+  },
+  {
+    name: 'about',
+    title: '¿Qué vendes?',
+    description: 'Descríbeme brevemente qué producto o servicio vendes y quién es tu cliente típico.',
+    type: 'textarea',
+    inputOptions: {required: 'Por fa, cuéntame un poco'},
+    placeholder:
+      'Ej. Somos una constructora que desarrolla proyectos residenciales en Guadalajara. Nuestros clientes son familias de nivel medio-alto buscando casa propia.',
+    cols: 6,
   },
 ];
 

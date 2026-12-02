@@ -117,6 +117,20 @@ export const formSteps = [
     cols: 1,
   },
   {
+    name: 'adSpend',
+    title: '¿Cuánto inviertes hoy en publicidad al mes?',
+    description: 'Meta, Google o cualquier otro medio pagado.',
+    type: 'radio',
+    inputOptions: {required: 'Selecciona una opción'},
+    options: [
+      {value: 'none', label: 'Hoy no invierto en publicidad'},
+      {value: '<4k', label: 'Menos de $4,000 MXN'},
+      {value: '4k-10k', label: '$4,000 a $10,000 MXN'},
+      {value: '10k+', label: 'Más de $10,000 MXN'},
+    ],
+    cols: 1,
+  },
+  {
     name: 'salesTeam',
     title: '¿De qué tamaño es tu equipo de ventas hoy?',
     description: 'Sin exagerar ni modestia.',

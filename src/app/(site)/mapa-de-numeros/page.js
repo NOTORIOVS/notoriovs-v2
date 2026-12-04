@@ -1,26 +1,19 @@
 'use client';
 
-import { useEffect } from 'react';
 import Link from 'next/link';
-import { getCookie } from 'cookies-next';
-import fbEvent from '@/services/fbEvents';
 import Faqs from '@/components/faqs';
 import Quote from '@/components/quote';
 import { info } from '../../../../info';
 
-// Página para descalificados v1.1 · Noviembre 2026
-// Sustituye a /not-elegible (recomendación a 3Cuartos AG). Al descalificado nunca se le habla
-// de Pulso ni de Notoriovs 90 en esta página.
 
-const PRICE = '$1,800';
+const PRICE = '$800';
 
-// PENDIENTE: confirmar que este es el WhatsApp del setter.
 const SETTER_WHATSAPP = info.whatsapp.value;
 const SETTER_MESSAGE = 'Hola, me salió que no califico pero creo que sí. Este es mi negocio: ...';
 
 // Mientras no exista el link de pago (Stripe o Mercado Pago) integrado al calendario de
 // Fernando, el pago y el agendado se cierran por WhatsApp.
-const PAYMENT_MESSAGE = `Hola, quiero pagar mi sesión de números de 1 hora con Fernando (${PRICE} MXN) y elegir horario.`;
+const PAYMENT_MESSAGE = `Hola, quiero pagar mi sesión de plan de ataque con Fernando (${PRICE} MXN) y elegir horario.`;
 const PAYMENT_URL = `https://wa.me/${SETTER_WHATSAPP}?text=${encodeURIComponent(PAYMENT_MESSAGE)}`;
 
 const QUOTE = [
@@ -75,7 +68,7 @@ const QUE_TE_LLEVAS = [
     texto: 'En pesos, al mes. No en likes ni en alcance.',
   },
   {
-    titulo: 'Te llevas tu Mapa de Números.',
+    titulo: 'Te llevas tu Plan de Ataque.',
     texto:
       'Una página, en tu correo en las siguientes 48 horas: tus números, tu cuello de botella y 3 acciones para los próximos 30 días. Están pensadas para que las hagas tú, sin contratarnos.',
   },
@@ -191,7 +184,7 @@ export default function MapaDeNumeros() {
               Con base en tus ventas y tu ticket promedio, si te vendemos un plan, la neta te estaríamos robando.
             </p>
             <p className="ft-2 text-center text-neutral-100 !mb-0 sans">
-              Peeero... lo que sí te puede convenir: una hora conmigo, revisando tus campañas y resultados actuales para darte un plan de acción para los próximos 30 días.
+              Peeero... lo que sí te puede convenir: una hora conmigo para diagnósticar tus fugas y armar un plan de ataque para los próximos 30 días.
             </p>
             <div className="flex justify-center">
               <Firma/>

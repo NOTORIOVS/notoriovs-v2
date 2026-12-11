@@ -14,7 +14,8 @@ const SETTER_MESSAGE = 'Hola, me salió que no califico pero creo que sí. Este 
 // Mientras no exista el link de pago (Stripe o Mercado Pago) integrado al calendario de
 // Fernando, el pago y el agendado se cierran por WhatsApp.
 const PAYMENT_MESSAGE = `Hola, quiero pagar mi sesión de plan de ataque con Fernando (${PRICE} MXN) y elegir horario.`;
-const PAYMENT_URL = `https://wa.me/${SETTER_WHATSAPP}?text=${encodeURIComponent(PAYMENT_MESSAGE)}`;
+// const PAYMENT_URL = `https://wa.me/${SETTER_WHATSAPP}?text=${encodeURIComponent(PAYMENT_MESSAGE)}`;
+const PAYMENT_URL = `https://notoriovsstudio.pipedrive.com/scheduler/WAAKzEHz/diagnostico-de-marketing`;
 
 const QUOTE = [
   {
@@ -195,7 +196,7 @@ export default function MapaDeNumeros() {
           </div>
           <PayCTA
             origin="hero"
-            microcopy="Te atendemos por WhatsApp: ahí pagas, eliges horario y te mandamos la confirmación."
+            microcopy="Da clic, elige horario y te contactaremos por WhatsApp para confirmar"
           />
         </section>
       </div>

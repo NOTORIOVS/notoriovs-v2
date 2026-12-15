@@ -4,8 +4,8 @@ export default function LeadQualifier({ answers }) {
   const TICKET_MIDPOINT = {
     '<2.5k':     1750,
     '2.5k-5k':   4000,
-    '5k-15k':    8000,   // conservador: evita que un ticket de $5k sin recompra pase como "ticket alto"
-    '15k-50k':   35000,
+    '5k-20k':    8000,   // conservador: evita que un ticket de $5k sin recompra pase como "ticket alto"
+    '20k-50k':   35000,
     '50k-150k':  120000,
     '150k+':     200000,
   };
@@ -20,31 +20,12 @@ export default function LeadQualifier({ answers }) {
     '1.5m+':     2000000,
   };
 
-  // Compras por año
-  const LTV_MULTIPLIER = {
-    '1x':        1,
-    '2x':        2,
-    '3x':        3,
-    '4x+':       5,
-    'recurring': 12,
-  };
-
-  // Inversión mensual actual en publicidad
-  const AD_SPEND_MIDPOINT = {
-    'none':   0,
-    '<4k':    2000,
-    '4k-10k': 7000,
-    '10k+':   15000,
-  };
-
   // ── Parámetros de negocio ──
   const MARGIN          = 0.40;  // margen de utilidad estimado del prospecto
   const MAX_SPEND_SHARE = 0.30;  // tope de la utilidad mensual destinada a servicio + pauta
   const AD_SPEND        = 4000;  // pauta mensual mínima del programa
 
-  const PROGRAM_MONTHS     = 3;
-  const MIN_CLIENT_VALUE   = 10000; // Ruta 2: valor de un cliente en 90 días
-  const TARGET_ROAS        = 3;     // Ruta 3: ROAS mínimo supuesto de su pauta actual (break-even = 1 / MARGIN = 2.5)
+  const MIN_CLIENT_VALUE = 10000; // Ruta 2: una sola venta paga la inversión
 
   // Programas. `minMonthlyFlow` = flujo mensual en el peor caso (servicio + pauta).
   const PROGRAMS = {
@@ -68,6 +49,37 @@ export default function LeadQualifier({ answers }) {
     },
   };
 
+  // ── Filtros duros (avatar declarado en el home) ──
+  // Industrias fuera del avatar, sin importar sus números.
+  const EXCLUDED_VERTICALS = ['restaurants'];
+  // Facturación mensual mínima. Debajo solo pasa si vende alto valor (ticket > $20k).
+  const MIN_REVENUE_BUCKET_EXCEPTIONS = ['20k-50k', '50k-150k', '150k+'];
+
+  // Sin presupuesto hoy: el 40% de los "sí" que no pagaron estaba esperando un cobro.
+  const NO_BUDGET_ANSWERS = ['needsToRaise', 'notNow'];
+
+  function hardFilter(a) {
+    if (NO_BUDGET_ANSWERS.includes(a.investment)) {
+      return {
+        reason: 'no_budget',
+        message: 'No cuenta hoy con la inversión del programa ($24k a $48k MXN + $4k/mes de pauta).',
+      };
+    }
+    if (EXCLUDED_VERTICALS.includes(a.businessVertical)) {
+      return {
+        reason: 'excluded_vertical',
+        message: 'Restaurante / cafetería / bar: fuera del avatar.',
+      };
+    }
+    if (a.currentSales === '<50k' && !MIN_REVENUE_BUCKET_EXCEPTIONS.includes(a.averageTicket)) {
+      return {
+        reason: 'low_revenue',
+        message: 'Factura menos de $50,000 MXN/mes y su ticket no supera $20,000 MXN: fuera del avatar.',
+      };
+    }
+    return null;
+  }
+
   // Ventas incrementales al mes para recuperar el flujo mínimo. Arriba de esto: alerta.
   const BREAK_EVEN_SALES_ALERT = 10;
 
@@ -77,19 +89,11 @@ export default function LeadQualifier({ answers }) {
     const revenue = REVENUE_MIDPOINT[a.currentSales];
     if (revenue == null) return null;
 
-    const ticket  = TICKET_MIDPOINT[a.averageTicket] ?? null;
-    const mult    = LTV_MULTIPLIER[a.ltv] ?? null;
-    const adSpend = AD_SPEND_MIDPOINT[a.adSpend] ?? null;
+    const ticket = TICKET_MIDPOINT[a.averageTicket] ?? null;
 
     const monthlyProfit   = revenue * MARGIN;
     const monthlyCapacity = Math.round(monthlyProfit * MAX_SPEND_SHARE);
 
-    // Valor de un cliente dentro del programa: la primera venta siempre cuenta,
-    // las recompras solo si caen dentro de los 90 días.
-    const purchasesInProgram = mult != null ? Math.max(1, mult * PROGRAM_MONTHS / 12) : 1;
-    const clientValue90 = ticket != null ? Math.round(ticket * purchasesInProgram) : null;
-
-    const annualLTV      = ticket != null && mult != null ? ticket * mult : null;
     const breakEvenSales = ticket != null
       ? Math.ceil(PROGRAMS.notoriovs90.minMonthlyFlow / (ticket * MARGIN))
       : null;
@@ -99,29 +103,24 @@ export default function LeadQualifier({ answers }) {
       monthlyProfit,
       monthlyCapacity,
       ticket,
-      mult,
-      clientValue90,
-      annualLTV,
-      adSpend,
-      adSpendProfit: adSpend != null ? Math.round(adSpend * TARGET_ROAS * MARGIN) : null,
       breakEvenSales,
     };
   }
 
-  // ── Las 3 rutas de calificación (basta con cumplir una) ──
+  // ── Las 2 rutas de calificación (basta con cumplir una) ──
   const ROUTES = {
     // 1. Flujo: puede pagar con lo que genera cada mes.
     flow: (a, m) => m.monthlyCapacity >= PROGRAMS.notoriovs90.minMonthlyFlow,
-    // 2. Valor de cliente: un cliente nuevo paga la inversión dentro de los 90 días.
-    clientValue: (a, m) => m.clientValue90 != null && m.clientValue90 >= MIN_CLIENT_VALUE,
-    // 3. Pauta: la utilidad que hoy le genera su pauta (a ROAS 3) cubre la pauta del programa.
-    adSpend: (a, m) => m.adSpendProfit != null && m.adSpendProfit >= AD_SPEND,
+    // 2. Ticket: una sola venta paga la inversión.
+    clientValue: (a, m) => m.ticket != null && m.ticket >= MIN_CLIENT_VALUE,
   };
 
   // Sugiere la forma de pago más conveniente que el flujo del prospecto aguanta
   // en el primer mes (primer pago + pauta). Si no alcanza ninguna, MSI.
-  function suggestPayment(program, m) {
-    for (const key of ['cash', 'installments', 'msi']) {
+  function suggestPayment(program, m, a) {
+    // Si pidió pagos o MSI, no se le sugiere contado.
+    const keys = a.investment === 'installments' ? ['installments', 'msi'] : ['cash', 'installments', 'msi'];
+    for (const key of keys) {
       const option = program.payments[key];
       if (m.monthlyCapacity >= option.firstPayment + AD_SPEND) {
         return { key, ...option };
@@ -132,14 +131,14 @@ export default function LeadQualifier({ answers }) {
 
   function buildFlags(a, m, routes) {
     const flags = [];
-    if (a.salesTeam === 'solo') {
-      flags.push('Capacidad de cierre limitada: validar en llamada quién atiende y cierra los leads.');
+    if (a.decisionMaker === 'partner') {
+      flags.push('Decide con su socio(a): confirmar que esté en la llamada.');
+    }
+    if (a.decisionMaker === 'approval') {
+      flags.push('Necesita aprobación de alguien más: identificar quién decide e invitarlo a la llamada.');
     }
     if (a.customerType === 'transactional') {
       flags.push('Modelo transaccional: confirmar que aplica captación filtrada y no más bien contenido o reseñas.');
-      if (a.ltv === '1x') {
-        flags.push('Transaccional sin recompra: el retorno depende 100% del volumen de ventas nuevas.');
-      }
     }
     if (a.customerType === 'mixed') {
       flags.push('Modelo mixto: confirmar de dónde viene la mayoría del ingreso.');
@@ -147,13 +146,8 @@ export default function LeadQualifier({ answers }) {
     if (m.breakEvenSales != null && m.breakEvenSales > BREAK_EVEN_SALES_ALERT) {
       flags.push(`Necesita ~${m.breakEvenSales} ventas incrementales/mes para recuperar la inversión mínima: validar volumen y capacidad de atención.`);
     }
-    if (!routes.includes('flow')) {
-      if (routes.includes('clientValue')) {
-        flags.push(`Calificado por valor de cliente (${fmt(m.clientValue90)} en 90 días), no por flujo (capacidad ${fmt(m.monthlyCapacity)}/mes): validar cómo cubre ${fmt(PROGRAMS.notoriovs90.minMonthlyFlow)}/mes mientras cierra la primera venta.`);
-      }
-      if (routes.includes('adSpend')) {
-        flags.push(`Ya invierte ~${fmt(m.adSpend)}/mes en pauta, aunque su flujo estimado es bajo: validar si puede redirigir ese presupuesto.`);
-      }
+    if (!routes.includes('flow') && routes.includes('clientValue')) {
+      flags.push(`Calificado por ticket (${fmt(m.ticket)}), no por flujo (capacidad ${fmt(m.monthlyCapacity)}/mes): validar cómo cubre ${fmt(PROGRAMS.notoriovs90.minMonthlyFlow)}/mes mientras cierra la primera venta.`);
     }
     return flags;
   }
@@ -173,6 +167,20 @@ export default function LeadQualifier({ answers }) {
       };
     }
 
+    const excluded = hardFilter(a);
+    if (excluded) {
+      return {
+        status: 'disqualified',
+        reason: excluded.reason,
+        routes: [],
+        tier: null,
+        payment: null,
+        message: excluded.message,
+        metrics: m,
+        flags: [],
+      };
+    }
+
     const routes = Object.keys(ROUTES).filter((key) => ROUTES[key](a, m));
     const flags  = buildFlags(a, m, routes);
 
@@ -183,17 +191,17 @@ export default function LeadQualifier({ answers }) {
         routes,
         tier: null,
         payment: null,
-        message: `No cumple ninguna ruta. Capacidad mensual ${fmt(m.monthlyCapacity)} (mínimo ${fmt(PROGRAMS.notoriovs90.minMonthlyFlow)}), valor de cliente en 90 días ${m.clientValue90 != null ? fmt(m.clientValue90) : 'N/D'} (mínimo ${fmt(MIN_CLIENT_VALUE)}), utilidad de su pauta actual a ROAS ${TARGET_ROAS} ${m.adSpendProfit != null ? fmt(m.adSpendProfit) : 'N/D'} (mínimo ${fmt(AD_SPEND)}).`,
+        message: `No cumple ninguna ruta. Capacidad mensual ${fmt(m.monthlyCapacity)} (mínimo ${fmt(PROGRAMS.notoriovs90.minMonthlyFlow)}), ticket ${m.ticket != null ? fmt(m.ticket) : 'N/D'} (mínimo ${fmt(MIN_CLIENT_VALUE)}).`,
         metrics: m,
         flags,
       };
     }
 
-    // Pulso solo por flujo; las rutas 2 y 3 abren la puerta a Notoriovs 90.
+    // Pulso solo por flujo; la ruta 2 abre la puerta a Notoriovs 90.
     const program = m.monthlyCapacity >= PROGRAMS.pulso.minMonthlyFlow
       ? PROGRAMS.pulso
       : PROGRAMS.notoriovs90;
-    const payment = suggestPayment(program, m);
+    const payment = suggestPayment(program, m, a);
 
     return {
       status: 'qualified',

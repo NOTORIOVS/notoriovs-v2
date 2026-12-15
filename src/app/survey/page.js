@@ -11,17 +11,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 export const formSteps = [
   {
-    name: 'firstName',
-    title: 'Ok, prometo hacer esto lo más sencillo posible.',
-    description: 'Empecemos por tu nombre, el que más te guste. Para irnos tuteando desde ahorita.',
-    type: 'text',
-    inputOptions: {required: 'Compárteme tu nombre'},
-    placeholder: 'Tu nombre',
-  },
-  {
     name: 'businessVertical',
     title: '¿En qué industria opera tu empresa?',
-    description: 'Selecciona una.',
+    description: 'Prometo hacer esto lo más rápido posible. Selecciona una.',
     type: 'radio',
     inputOptions: {required: 'Selecciona una opción'},
     options: [
@@ -32,7 +24,9 @@ export const formSteps = [
       {value: 'industrial', label: 'Industria / Manufactura'},
       {value: 'technology', label: 'Tech / Software / SaaS'},
       {value: 'retail', label: 'Comercio (físico o en línea)'},
-      {value: 'foodHospitality', label: 'Restaurantes / Alimentos / Hospitalidad'},
+      {value: 'restaurants', label: 'Restaurantes / Cafeterías / Bares'},
+      {value: 'hospitality', label: 'Hotelería / Turismo / Eventos'},
+      {value: 'foodProducts', label: 'Alimentos y bebidas (producción o distribución)'},
       {value: 'education', label: 'Educación / Formación'},
       {value: 'other', label: 'Otro'},
     ],
@@ -95,66 +89,65 @@ export const formSteps = [
     options: [
       {value: '<2.5k', label: 'Menos de $2,500 MXN'},
       {value: '2.5k-5k', label: '$2,500 a $5,000 MXN'},
-      {value: '5k-15k', label: '$5,000 a $15,000 MXN'},
-      {value: '15k-50k', label: '$15,000 a $50,000 MXN'},
+      {value: '5k-20k', label: '$5,000 a $20,000 MXN'},
+      {value: '20k-50k', label: '$20,000 a $50,000 MXN'},
       {value: '50k-150k', label: '$50,000 a $150,000 MXN'},
       {value: '150k+', label: 'Más de $150,000 MXN'},
     ],
     cols: 1,
   },
   {
-    name: 'ltv',
-    title: '¿Con qué frecuencia te vuelve a comprar un cliente?',
-    description: 'Me ayuda a estimar el valor real de cada cliente que traes.',
+    name: 'investment',
+    // {{mainPain}} se reemplaza con MAIN_PAIN_PHRASES según la respuesta del paso `mainPain`.
+    title: 'En caso de que resolvamos tu problema de {{mainPain}} y nuestro sistema te haga 100% sentido, ¿cuentas con la capacidad de invertir de $24,000 a $48,000 MXN?',
+    description: 'Puedes pagarlo de contado, en 3 pagos o a meses sin intereses.',
     type: 'radio',
     inputOptions: {required: 'Selecciona una opción'},
     options: [
-      {value: '1x', label: 'No hay recompra, es venta única'},
-      {value: '3x', label: '2 a 3 veces al año'},
-      {value: '4x+', label: '4 o más veces al año'},
-      {value: 'recurring', label: 'Es recurrente (mensualidad / suscripción)'},
+      {value: 'ready', label: 'Sí, puedo invertir en ese rango'},
+      {value: 'installments', label: 'Sí, si es en pagos o a meses sin intereses'},
+      {value: 'needsToRaise', label: 'Primero tendría que vender o cobrar algo para tenerlo'},
+      {value: 'notNow', label: 'Ahorita no'},
     ],
     cols: 1,
   },
   {
-    name: 'adSpend',
-    title: '¿Cuánto inviertes hoy en publicidad al mes?',
-    description: 'Meta, Google o cualquier otro medio pagado.',
+    name: 'decisionMaker',
+    title: '¿Quién toma la decisión de invertir?',
+    description: 'Para que la llamada sea con quien decide.',
     type: 'radio',
     inputOptions: {required: 'Selecciona una opción'},
     options: [
-      {value: 'none', label: 'Hoy no invierto en publicidad'},
-      {value: '<4k', label: 'Menos de $4,000 MXN'},
-      {value: '4k-10k', label: '$4,000 a $10,000 MXN'},
-      {value: '10k+', label: 'Más de $10,000 MXN'},
-    ],
-    cols: 1,
-  },
-  {
-    name: 'salesTeam',
-    title: '¿De qué tamaño es tu equipo de ventas hoy?',
-    description: 'Sin exagerar ni modestia.',
-    type: 'radio',
-    inputOptions: {required: 'Selecciona una opción'},
-    options: [
-      {value: 'solo', label: 'Solo yo me encargo de vender'},
-      {value: '1', label: '1 vendedor además de mí'},
-      {value: '2-4', label: '2 a 4 vendedores'},
-      {value: '5+', label: '5 o más vendedores'},
+      {value: 'me', label: 'Solo yo'},
+      {value: 'partner', label: 'Lo decido con mi socio(a) y puede estar en la llamada'},
+      {value: 'approval', label: 'Necesito la aprobación de alguien más'},
     ],
     cols: 1,
   },
   {
     name: 'about',
     title: '¿Qué vendes?',
-    description: 'Descríbeme brevemente qué producto o servicio vendes y quién es tu cliente típico.',
     type: 'textarea',
-    inputOptions: {required: 'Por fa, cuéntame un poco'},
+    description: 'Descríbeme brevemente qué vendes y quién es tu cliente típico. Es opcional, pero me ayuda a llegar preparado a la llamada.',
     placeholder:
       'Ej. Somos una constructora que desarrolla proyectos residenciales en Guadalajara. Nuestros clientes son familias de nivel medio-alto buscando casa propia.',
     cols: 6,
   },
 ];
+
+// Cómo se nombra cada `mainPain` dentro de "tu problema de ___".
+const MAIN_PAIN_PHRASES = {
+  referrals: 'depender de recomendaciones',
+  lowQuality: 'que te lleguen puros curiosos',
+  burned: 'no ver un retorno claro',
+  noVolume: 'que no te lleguen suficientes clientes',
+  closing: 'que se te caigan los prospectos antes de cerrar',
+};
+
+const resolveStep = (step, values) =>
+  step.title?.includes('{{mainPain}}')
+    ? {...step, title: step.title.replace('{{mainPain}}', MAIN_PAIN_PHRASES[values.mainPain] ?? 'ventas')}
+    : step;
 
 // Versión ligera de formSteps para el webhook
 const stripHtml = (s) =>
@@ -206,11 +199,12 @@ export default function Survey() {
       const lead = getCookie('lead');
       const _fbc = getCookie('_fbc');
       const _fbp = getCookie('_fbp');
-      const {id, email, phone} = JSON.parse(lead || '{}');
+      const {id, email, phone, fullName} = JSON.parse(lead || '{}');
 
       const payload = {
         ...dataSoFar,
         id,
+        fullName,
         email,
         phone,
         tier,
@@ -257,7 +251,7 @@ export default function Survey() {
         return;
       }
 
-      const {id, email, phone} = parsedLead;
+      const {id, email, phone, fullName} = parsedLead;
 
       const leadQA = LeadQualifier({answers: data});
       const {status} = leadQA;
@@ -265,6 +259,7 @@ export default function Survey() {
       const payload = {
         ...data,
         id,
+        fullName,
         email,
         phone,
         leadQA,
@@ -353,7 +348,7 @@ export default function Survey() {
                   transition={{duration: 0.4, ease: 'easeInOut'}}
                 >
                   <StepRenderer
-                    step={formSteps[formStep]}
+                    step={resolveStep(formSteps[formStep], getValues())}
                     index={formStep}
                     currentStep={formStep}
                     errors={errors}

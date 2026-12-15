@@ -386,10 +386,27 @@ export default function Home() {
           <h2 className="text-neutral-100 !my-0">
             Descubre cómo vamos a conseguir <span className="text-brand-1">más ventas</span> para tu negocio.
           </h2>
+
+          <div className="grid grid-cols-1 gap-8">
+            <div className="p-8 border border-neutral-700">
+              <p className="-ft-2 font-bold text-neutral-400 !mb-4">✕ Esto NO es para ti</p>
+              <p className="-ft-2 text-neutral-400 !mb-0">
+                Si aún no tienes un negocio, facturas menos de $50,000 MXN al mes o tienes un restaurante.
+              </p>
+            </div>
+            <div className="p-8 border border-brand-1">
+              <p className="-ft-2 font-bold text-brand-1 !mb-4">✓ Esto SÍ es para ti</p>
+              <p className="-ft-2 text-neutral-50 !mb-0">
+                Si cada cliente nuevo te representa $10,000 MXN o más y ya facturas más de $50,000 MXN al mes.
+              </p>
+            </div>
+          </div>
+
           <p className="text-neutral-100">
             Agenda una sesión de 30 minutos sin compromisos.
           </p>
-          <p className="text-brand-1 font-bold">Solo para personas con hambre de crecer su negocio.</p>
+          {/*<p className="text-brand-1 font-bold">Solo para personas con hambre de crecer su negocio.</p>*/}
+
           <OptInForm lastClick={lastClick}/>
         </div>
       </section>

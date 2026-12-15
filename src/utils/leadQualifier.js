@@ -55,8 +55,10 @@ export default function LeadQualifier({ answers }) {
   // Facturación mensual mínima. Debajo solo pasa si vende alto valor (ticket > $20k).
   const MIN_REVENUE_BUCKET_EXCEPTIONS = ['20k-50k', '50k-150k', '150k+'];
 
-  // Sin presupuesto hoy: el 40% de los "sí" que no pagaron estaba esperando un cobro.
-  const NO_BUDGET_ANSWERS = ['needsToRaise', 'notNow'];
+  // Sin presupuesto hoy: solo podría pagar con lo que genere el programa.
+  // `needsToRaise` ("primero tendría que vender o cobrar") se retiró: lo elegían negocios
+  // de más de $100k por flujo normal de caja. Se conserva para leads anteriores.
+  const NO_BUDGET_ANSWERS = ['dependsOnResults', 'notNow', 'needsToRaise'];
 
   function hardFilter(a) {
     if (NO_BUDGET_ANSWERS.includes(a.investment)) {
@@ -131,6 +133,9 @@ export default function LeadQualifier({ answers }) {
 
   function buildFlags(a, m, routes) {
     const flags = [];
+    if (a.investment === 'awaitingPayment') {
+      flags.push('Está esperando un pago para invertir: confirmar para cuándo lo tiene y agendar el diagnóstico cerca de esa fecha.');
+    }
     if (a.decisionMaker === 'partner') {
       flags.push('Decide con su socio(a): confirmar que esté en la llamada.');
     }

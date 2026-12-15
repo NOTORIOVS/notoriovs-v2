@@ -105,8 +105,9 @@ export const formSteps = [
     inputOptions: {required: 'Selecciona una opción'},
     options: [
       {value: 'ready', label: 'Sí, puedo invertir en ese rango'},
-      {value: 'installments', label: 'Sí, si es en pagos o a meses sin intereses'},
-      {value: 'needsToRaise', label: 'Primero tendría que vender o cobrar algo para tenerlo'},
+      {value: 'installments', label: 'Sí, en pagos o a meses sin intereses'},
+      {value: 'awaitingPayment', label: 'Sí, en cuanto me caiga un pago que estoy esperando'},
+      {value: 'dependsOnResults', label: 'Solo podría pagarlo con las ventas nuevas que me generen'},
       {value: 'notNow', label: 'Ahorita no'},
     ],
     cols: 1,

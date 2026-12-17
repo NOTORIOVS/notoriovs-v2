@@ -97,22 +97,6 @@ export const formSteps = [
     cols: 1,
   },
   {
-    name: 'investment',
-    // {{mainPain}} se reemplaza con MAIN_PAIN_PHRASES según la respuesta del paso `mainPain`.
-    title: 'En caso de que resolvamos tu problema de {{mainPain}} y nuestro sistema te haga 100% sentido, ¿cuentas con la capacidad de invertir de $24,000 a $48,000 MXN?',
-    description: 'Puedes pagarlo de contado, en 3 pagos o a meses sin intereses.',
-    type: 'radio',
-    inputOptions: {required: 'Selecciona una opción'},
-    options: [
-      {value: 'ready', label: 'Sí, puedo invertir en ese rango'},
-      {value: 'installments', label: 'Sí, en pagos o a meses sin intereses'},
-      {value: 'awaitingPayment', label: 'Sí, en cuanto me caiga un pago que estoy esperando'},
-      {value: 'dependsOnResults', label: 'Solo podría pagarlo con las ventas nuevas que me generen'},
-      {value: 'notNow', label: 'Ahorita no'},
-    ],
-    cols: 1,
-  },
-  {
     name: 'decisionMaker',
     title: '¿Quién toma la decisión de invertir?',
     description: 'Para que la llamada sea con quien decide.',
@@ -133,6 +117,23 @@ export const formSteps = [
     placeholder:
       'Ej. Somos una constructora que desarrolla proyectos residenciales en Guadalajara. Nuestros clientes son familias de nivel medio-alto buscando casa propia.',
     cols: 6,
+  },
+  {
+    name: 'investment',
+    // {{mainPain}} se reemplaza con MAIN_PAIN_PHRASES según la respuesta del paso `mainPain`.
+    // Va al final a propósito: en el último paso, quien ya invirtió tiempo abandona menos.
+    title: '¿Cómo te acomodaría mejor invertir en resolver tu problema de {{mainPain}}?',
+    description: 'Los programas van de $24,000 a $48,000 MXN. Puedes pagarlo de contado, en 3 pagos o a meses sin intereses.',
+    type: 'radio',
+    inputOptions: {required: 'Selecciona una opción'},
+    options: [
+      {value: 'ready', label: 'Sí, puedo invertir en ese rango'},
+      {value: 'installments', label: 'Sí, en pagos o a meses sin intereses'},
+      {value: 'awaitingPayment', label: 'Sí, en cuanto me caiga un pago que estoy esperando'},
+      {value: 'dependsOnResults', label: 'Solo podría pagarlo con las ventas nuevas que me generen'},
+      {value: 'notNow', label: 'Estoy explorando, todavía no tengo presupuesto asignado'},
+    ],
+    cols: 1,
   },
 ];
 

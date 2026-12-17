@@ -28,5 +28,7 @@ export const info = {
   },
   privacyNotice: '/privacy-notice',
   optInWebHook: 'https://n8n.notoriovs.com/webhook/d5d543c7-1e45-44ad-8897-a55776d59005',
-  surveyWebhook: 'https://n8n.notoriovs.com/webhook/22249426-fe9e-4f24-8b68-c09075e0e3c9'
+  surveyWebhook: 'https://n8n.notoriovs.com/webhook/22249426-fe9e-4f24-8b68-c09075e0e3c9',
+  // Guarda respuestas parciales en cada paso del survey (n8n: "Notoriovs - Leads - Survey Partial").
+  surveyPartialWebhook: 'https://n8n.notoriovs.com/webhook/56179733-04cb-43e1-8a2c-e9adbda12dc7'
 }

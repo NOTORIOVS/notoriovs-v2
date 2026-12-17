@@ -192,42 +192,22 @@ export default function Survey() {
     formSteps.map((fs) => setError(fs.name, {}));
   }, [router, searchParams, setError]);
 
-  const handlePartialSubmit = async (tier) => {
-    let redirected = false;
+  // Guarda en el CRM las respuestas acumuladas al avanzar de paso, para no perder
+  // los datos de quien abandona el survey. Sin eventos de Meta ni redirección:
+  // eso solo pasa en el envío final (onSubmit). No bloquea ni muestra errores.
+  const savePartial = (lastStep) => {
     try {
-      setSending(true);
-      const dataSoFar = getValues();
-      const lead = getCookie('lead');
-      const _fbc = getCookie('_fbc');
-      const _fbp = getCookie('_fbp');
-      const {id, email, phone, fullName} = JSON.parse(lead || '{}');
+      const {id} = JSON.parse(getCookie('lead') || '{}');
+      if (!id) return;
 
-      const payload = {
-        ...dataSoFar,
-        id,
-        fullName,
-        email,
-        phone,
-        tier,
-        _fbc,
-        _fbp,
-        formSteps: COMPACT_FORM_STEPS,
-      };
-
-      await fetch(info.surveyWebhook, {
+      fetch(info.surveyPartialWebhook, {
         method: 'POST',
-        body: JSON.stringify(payload),
+        body: JSON.stringify({...getValues(), id, lastStep, completed: false}),
         headers: {'Content-Type': 'application/json'},
-      });
-
-      fbEvent('Lead', {email, phone, externalID: id, fbc: _fbc, fbp: _fbp});
-      redirected = true;
-      router.push('/thankyou');
+        keepalive: true,
+      }).catch((e) => console.error('Partial save failed', e));
     } catch (e) {
-      console.error('Partial submit failed', e);
-    } finally {
-      // Si redirige, se deja el botón deshabilitado para evitar doble envío.
-      if (!redirected) setSending(false);
+      console.error('Partial save failed', e);
     }
   };
 
@@ -313,6 +293,7 @@ export default function Survey() {
     window.scrollTo(0, 0);
 
     if (formStep < formSteps.length - 1) {
+      savePartial(formStepName);
       setFormStep(formStep + 1);
     } else {
       await handleSubmit(onSubmit)();
